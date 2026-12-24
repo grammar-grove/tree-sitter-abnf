@@ -1,0 +1,76 @@
+==================
+Numeric values
+==================
+r = %x41 %d13.10 %b0 %x30-39
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (num_val
+                  (hex_val
+                    (HEXDIG)
+                    (HEXDIG)))))
+            (repetition
+              (element
+                (num_val
+                  (dec_val
+                    (DIGIT)
+                    (DIGIT)
+                    (DIGIT)
+                    (DIGIT)))))
+            (repetition
+              (element
+                (num_val
+                  (bin_val
+                    (BIT)))))
+            (repetition
+              (element
+                (num_val
+                  (hex_val
+                    (HEXDIG)
+                    (HEXDIG)
+                    (HEXDIG)
+                    (HEXDIG)))))))))))
+
+==================
+Strings and prose
+==================
+r = "abc" %s"Abc" %i"abc" <some prose>
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))
+            (repetition
+              (element
+                (char_val
+                  (case_sensitive_string
+                    (quoted_string)))))
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))
+            (repetition
+              (element
+                (prose_val)))))))))

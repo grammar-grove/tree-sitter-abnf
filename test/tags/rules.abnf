@@ -1,0 +1,4 @@
+greeting = "hello"
+; <- definition.function
+farewell = "bye"
+; <- definition.function

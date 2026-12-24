@@ -1,0 +1,22 @@
+==================
+Comment lines and blank lines
+==================
+; header
+
+r = a ; trailing
+
+---
+
+(source_file
+  (rulelist
+    (comment)
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename))))))
+      (comment))))

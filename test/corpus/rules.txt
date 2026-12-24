@@ -1,0 +1,191 @@
+==================
+Single rule
+==================
+name = ALPHA
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (core_rulename)))))))))
+
+==================
+Incremental alternative
+==================
+name = "a"
+name =/ "b"
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))))))
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))))))))
+
+==================
+Alternation and concatenation
+==================
+parcel = sender SP label / code CRLF
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename)))
+            (repetition
+              (element
+                (core_rulename)))
+            (repetition
+              (element
+                (rulename))))
+          (concatenation
+            (repetition
+              (element
+                (rulename)))
+            (repetition
+              (element
+                (core_rulename)))))))))
+
+==================
+Repetitions
+==================
+r = *a 1*b *4c 2*5d 3e
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (repeat)
+              (element
+                (rulename)))
+            (repetition
+              (repeat
+                (DIGIT))
+              (element
+                (rulename)))
+            (repetition
+              (repeat
+                (DIGIT))
+              (element
+                (rulename)))
+            (repetition
+              (repeat
+                (DIGIT)
+                (DIGIT))
+              (element
+                (rulename)))
+            (repetition
+              (repeat
+                (DIGIT))
+              (element
+                (rulename)))))))))
+
+==================
+Groups and options
+==================
+r = (a / b) [ c d ]
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (group
+                  (alternation
+                    (concatenation
+                      (repetition
+                        (element
+                          (rulename))))
+                    (concatenation
+                      (repetition
+                        (element
+                          (rulename))))))))
+            (repetition
+              (element
+                (option
+                  (alternation
+                    (concatenation
+                      (repetition
+                        (element
+                          (rulename)))
+                      (repetition
+                        (element
+                          (rulename))))))))))))))
+
+==================
+Multi-line rule
+==================
+r = a
+    b
+  / c
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename)))
+            (repetition
+              (element
+                (rulename))))
+          (concatenation
+            (repetition
+              (element
+                (rulename)))))))))

@@ -1,0 +1,42 @@
+==================
+Line feed endings
+==================
+; header
+
+r = a ; trailing
+b = "x"
+  / %x41
+
+---
+
+(source_file
+  (rulelist
+    (comment)
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename))))))
+      (comment))
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string))))))
+          (concatenation
+            (repetition
+              (element
+                (num_val
+                  (hex_val
+                    (HEXDIG)
+                    (HEXDIG)))))))))))
