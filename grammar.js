@@ -10,14 +10,18 @@ module.exports = grammar({
 
   extras: (_$) => [],
 
+  // The indentation of a line that defines a rule, the end of input closing the last rule, and a token no rule
+  // uses, which is only valid during error recovery. ~keep
+  externals: ($) => [$._rule_indent, $._eof, $._error_sentinel],
+
   conflicts: ($) => [[$.concatenation], [$.alternation]],
 
   rules: {
     source_file: ($) => $.rulelist,
 
-    rulelist: ($) => repeat1(choice($.rule, prec(1, seq(repeat($._c_wsp), $._c_nl)))),
+    rulelist: ($) => repeat1(choice(seq(optional($._rule_indent), $.rule), prec(1, seq(repeat($._c_wsp), $._c_nl)))),
 
-    rule: ($) => seq($.rulename, $.defined_as, $.elements, $._c_nl),
+    rule: ($) => seq($.rulename, $.defined_as, $.elements, choice($._c_nl, $._eof)),
 
     rulename: (_$) => /[A-Za-z][A-Za-z0-9-]*/,
 
@@ -34,7 +38,8 @@ module.exports = grammar({
 
     _c_nl: ($) => choice($.comment, $._CRLF),
 
-    comment: (_$) => /;[ \t\x21-\x7E]*\r?\n/,
+    // RFC 5234 allows only printable ASCII; files on disk also hold UTF-8, and may end without a newline. ~keep
+    comment: (_$) => /;[^\r\n]*(\r?\n)?/,
 
     alternation: ($) => seq($.concatenation, repeat(seq(repeat($._c_wsp), "/", repeat($._c_wsp), $.concatenation))),
 
@@ -54,19 +59,19 @@ module.exports = grammar({
     // Updated by RFC 7405
     char_val: ($) => choice($.case_insensitive_string, $.case_sensitive_string),
 
-    case_insensitive_string: ($) => seq(optional("%i"), $.quoted_string),
+    case_insensitive_string: ($) => seq(optional(choice("%i", "%I")), $.quoted_string),
 
-    case_sensitive_string: ($) => seq("%s", $.quoted_string),
+    case_sensitive_string: ($) => seq(choice("%s", "%S"), $.quoted_string),
 
     quoted_string: ($) => seq($._DQUOTE, /[\x20-\x21\x23-\x7E]*/, $._DQUOTE),
 
     num_val: ($) => seq("%", choice($.bin_val, $.dec_val, $.hex_val)),
 
-    bin_val: ($) => num_val_template("b", $.BIT),
+    bin_val: ($) => num_val_template(choice("b", "B"), $.BIT),
 
-    dec_val: ($) => num_val_template("d", $.DIGIT),
+    dec_val: ($) => num_val_template(choice("d", "D"), $.DIGIT),
 
-    hex_val: ($) => num_val_template("x", $.HEXDIG),
+    hex_val: ($) => num_val_template(choice("x", "X"), $.HEXDIG),
 
     prose_val: (_$) => seq("<", /[\x20-\x3D\x3F-\x7E]*/, ">"),
 

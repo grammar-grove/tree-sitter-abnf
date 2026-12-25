@@ -12,8 +12,25 @@
         "type": "CHOICE",
         "members": [
           {
-            "type": "SYMBOL",
-            "name": "rule"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_rule_indent"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "rule"
+              }
+            ]
           },
           {
             "type": "PREC",
@@ -54,8 +71,17 @@
           "name": "elements"
         },
         {
-          "type": "SYMBOL",
-          "name": "_c_nl"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_c_nl"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_eof"
+            }
+          ]
         }
       ]
     },
@@ -152,7 +178,7 @@
     },
     "comment": {
       "type": "PATTERN",
-      "value": ";[ \\t\\x21-\\x7E]*\\r?\\n"
+      "value": ";[^\\r\\n]*(\\r?\\n)?"
     },
     "alternation": {
       "type": "SEQ",
@@ -392,8 +418,17 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "%i"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "%i"
+                },
+                {
+                  "type": "STRING",
+                  "value": "%I"
+                }
+              ]
             },
             {
               "type": "BLANK"
@@ -410,8 +445,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "%s"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "%s"
+            },
+            {
+              "type": "STRING",
+              "value": "%S"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -466,8 +510,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "b"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "b"
+            },
+            {
+              "type": "STRING",
+              "value": "B"
+            }
+          ]
         },
         {
           "type": "REPEAT1",
@@ -530,8 +583,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "d"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "d"
+            },
+            {
+              "type": "STRING",
+              "value": "D"
+            }
+          ]
         },
         {
           "type": "REPEAT1",
@@ -594,8 +656,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "x"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "x"
+            },
+            {
+              "type": "STRING",
+              "value": "X"
+            }
+          ]
         },
         {
           "type": "REPEAT1",
@@ -834,7 +905,20 @@
     ]
   ],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "_rule_indent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_eof"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_error_sentinel"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

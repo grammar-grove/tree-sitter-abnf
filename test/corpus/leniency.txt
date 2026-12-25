@@ -1,0 +1,57 @@
+==================
+UTF-8 in a comment
+==================
+
+a = %X41 %S"b" ; «quoted» — text
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (num_val
+                  (hex_val
+                    (HEXDIG)
+                    (HEXDIG)))))
+            (repetition
+              (element
+                (char_val
+                  (case_sensitive_string
+                    (quoted_string))))))))
+      (comment))))
+
+==================
+No newline at the end of input
+==================
+
+a = b
+c = d
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename)))))))
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename)))))))))

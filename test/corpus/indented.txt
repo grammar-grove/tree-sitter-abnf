@@ -1,0 +1,70 @@
+==================
+Rule list indented as a whole
+==================
+
+   date = day [ CFWS ]
+
+   day =  ([FWS] name) /
+          other
+   ; a comment
+   name = "Mon"
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (rulename)))
+            (repetition
+              (element
+                (option
+                  (alternation
+                    (concatenation
+                      (repetition
+                        (element
+                          (rulename))))))))))))
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (group
+                  (alternation
+                    (concatenation
+                      (repetition
+                        (element
+                          (option
+                            (alternation
+                              (concatenation
+                                (repetition
+                                  (element
+                                    (rulename))))))))
+                      (repetition
+                        (element
+                          (rulename)))))))))
+          (concatenation
+            (repetition
+              (element
+                (rulename)))))))
+    (comment)
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))))))))

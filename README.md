@@ -11,6 +11,19 @@ Forked from [jmitchell/tree-sitter-abnf](https://github.com/jmitchell/tree-sitte
 its history, which holds a sample grammar from Wikipedia. Upstream changes are applied by hand, never merged; the
 [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
+## Scope
+
+RFC 5234 with the RFC 7405 string prefixes. Also accepted, as files on disk need it: a bare LF line ending, non-ASCII
+text in comments, no line ending on the last line, and a rule list indented as a whole (an indented line that starts
+with `name =` begins a new rule).
+
+## Limitations
+
+- What RFC 5234 does not allow stays an error: an empty rule, a continuation line that is not indented, `=/` without a
+  rule name, single-quoted strings, backslash escapes and ranges written `%x41-%x5A`.
+- In an indented rule list, the rule name and its `=` must be on one line.
+- Only the upper-case spellings of the core rules are `core_rulename`; `alpha` is an ordinary `rulename`.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
