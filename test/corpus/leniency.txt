@@ -55,3 +55,35 @@ c = d
             (repetition
               (element
                 (rulename)))))))))
+
+==================
+Upper-case value and string prefixes
+==================
+
+a = %B1 %D2 %I"c"
+
+---
+
+(source_file
+  (rulelist
+    (rule
+      (rulename)
+      (defined_as)
+      (elements
+        (alternation
+          (concatenation
+            (repetition
+              (element
+                (num_val
+                  (bin_val
+                    (BIT)))))
+            (repetition
+              (element
+                (num_val
+                  (dec_val
+                    (DIGIT)))))
+            (repetition
+              (element
+                (char_val
+                  (case_insensitive_string
+                    (quoted_string)))))))))))
